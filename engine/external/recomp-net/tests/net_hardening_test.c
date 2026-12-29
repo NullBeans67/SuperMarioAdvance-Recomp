@@ -16,6 +16,7 @@
 #endif
 #endif
 #include "platform/rnet_platform.h"
+#include "free_ports.h"
 #include "protocol/rnet_protocol.h"
 
 #include <stdio.h>
@@ -460,7 +461,7 @@ static void text_case(void)
 
 int main(void)
 {
-    g_port = 43000u + (test_pid() % 1500u) * 12u;
+    g_port = test_free_ports(43000u + (test_pid() % 1500u) * 12u, 12u);
     if (!freopen("net_hardening_test.err", "w", stderr))
         return 2;
     socket_case();

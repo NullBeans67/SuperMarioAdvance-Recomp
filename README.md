@@ -8,6 +8,14 @@ A native Windows port of *Super Mario Advance* (Game Boy Advance), made by stati
 
 ![The launcher asking for the ROM and the BIOS](docs/launcher-en.png)
 
+## Screenshots
+
+| ![World 1-1 in widescreen](docs/game-world-1-1.png) | ![The Bonus Chance slot machine](docs/game-bonus-chance.png) |
+|:---:|:---:|
+| World 1-1 on the Enhanced screen | Bonus Chance |
+
+Captured in the Brazilian Portuguese version. The game is also available in English.
+
 ## Features
 
 - **Native program**: 60 frames per second, matched to your screen, with an optional 59.73 Hz mode for VRR displays.

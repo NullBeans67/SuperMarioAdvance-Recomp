@@ -7,6 +7,7 @@
 #include "recomp_net/recomp_net.h"
 #include "recomp_net/room_code.h"
 #include "platform/rnet_platform.h"
+#include "free_ports.h"
 #include "protocol/rnet_protocol.h"
 #include "crypto/rnet_secure.h"
 
@@ -806,7 +807,7 @@ static void star_case(void)
 
 int main(void)
 {
-    g_port = 21000u + (test_pid() % 1500u) * 16u;
+    g_port = test_free_ports(21000u + (test_pid() % 1500u) * 16u, 16u);
     if (!freopen("room_hardening_test.err", "w", stderr))
         return 2;
     rnet_os_startup();

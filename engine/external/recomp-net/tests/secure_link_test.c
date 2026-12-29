@@ -7,6 +7,7 @@
 #include "recomp_net/recomp_net.h"
 #include "crypto/rnet_secure.h"
 #include "platform/rnet_platform.h"
+#include "free_ports.h"
 #include "protocol/rnet_protocol.h"
 
 #include <stdio.h>
@@ -436,7 +437,7 @@ static void plain_case(void)
 
 int main(void)
 {
-    g_port = 45100u + (test_pid() % 1500u) * 10u;
+    g_port = test_free_ports(45100u + (test_pid() % 1500u) * 10u, 10u);
     if (!freopen("secure_link_test.err", "w", stderr))
         return 2;
     rnet_os_startup();

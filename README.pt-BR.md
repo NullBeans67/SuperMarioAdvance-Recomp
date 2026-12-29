@@ -8,6 +8,12 @@ Um port nativo para Windows do *Super Mario Advance* (Game Boy Advance), feito p
 
 ![O launcher pedindo a ROM e a BIOS](docs/launcher-pt.png)
 
+## Imagens do jogo
+
+| ![Fase 1-1 em tela larga](docs/game-world-1-1.png) | ![A roleta da Chance Bônus](docs/game-bonus-chance.png) |
+|:---:|:---:|
+| Fase 1-1 na tela Enhanced | Chance Bônus |
+
 ## Recursos
 
 - **Programa nativo**: 60 quadros por segundo no ritmo da sua tela, com um modo opcional de 59,73 Hz para monitores com VRR.
