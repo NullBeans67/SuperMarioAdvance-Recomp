@@ -355,6 +355,7 @@ static void publish(rnet_u32 t, const RNetInputSample *s, int n, void *ctx)
 {
     rnet_u32 *h = &g_sum[(size_t)ctx];
     int i;
+    if (t >= 600u) return; /* the first to arrive plays on, as in the game: it is what repeats a lost confirmation */
     for (i = 0; i < n; ++i)
         *h = (*h ^ (s[i].bytes[0] + 1u + t)) * 16777619u;
 }
@@ -401,8 +402,8 @@ static void pair_case(int mode, const char *what)
         middle(&g_mid);
         rnet_session_pump(b);
         middle(&g_mid);
-        if (stop_a < 600 && rnet_session_is_running(a) && rnet_session_try_admit(a, rnet_session_sim_tick(a))) rnet_session_advance(a);
-        if (stop_b < 600 && rnet_session_is_running(b) && rnet_session_try_admit(b, rnet_session_sim_tick(b))) rnet_session_advance(b);
+        if (rnet_session_is_running(a) && rnet_session_try_admit(a, rnet_session_sim_tick(a))) rnet_session_advance(a);
+        if (rnet_session_is_running(b) && rnet_session_try_admit(b, rnet_session_sim_tick(b))) rnet_session_advance(b);
         stop_a = rnet_session_sim_tick(a);
         stop_b = rnet_session_sim_tick(b);
         done = (int)(stop_a < stop_b ? stop_a : stop_b);
