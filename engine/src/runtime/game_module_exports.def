@@ -1,0 +1,62 @@
+EXPORTS
+    gbarecomp_program_main
+    arm_cond_passes
+    arm_set_nz
+    arm_set_nzc_logic
+    arm_set_nzcv_adc
+    arm_set_nzcv_add
+    arm_set_nzcv_sbc
+    arm_set_nzcv_sub
+    bus_read_u16
+    bus_read_u32
+    bus_read_u8
+    bus_write_u16
+    bus_write_u32
+    bus_write_u8
+    gba_mod_function_entry
+    gba_symbol_register_cart
+    gba_symbol_register_bios
+    runtime_native_ram_instruction_matches
+    runtime_call_cancel_return
+    runtime_call_push_return
+    runtime_call_should_return
+    runtime_dispatch
+    runtime_dispatch_with_exchange
+    runtime_exception_return
+    runtime_exception_return_refill
+    runtime_idle_backedge
+    runtime_insn_fp
+    runtime_instruction_run_block_boundary
+    runtime_instruction_run_should_yield
+    runtime_instruction_run_tick
+    runtime_mem_cycles
+    runtime_mrs_cpsr
+    runtime_mrs_spsr
+    runtime_msr_cpsr
+    runtime_msr_spsr
+    runtime_mul_cycles
+    runtime_native_arm_immediate
+    runtime_native_ram_base_address
+    runtime_native_ram_instruction_matches_masked
+    runtime_prefetch_stall_delta
+    runtime_register_compiled_guest_instruction_accounting
+    runtime_register_native_image_dependencies
+    runtime_register_native_mp2k_bindings
+    runtime_register_native_ram_templates
+    runtime_swi
+    runtime_tick
+    runtime_trace_event
+    g_cpu DATA
+    g_idle_disturb_epoch DATA
+    g_runtime_compiled_guest_instructions DATA
+    g_runtime_fast_read DATA
+    g_runtime_fast_write DATA
+    g_runtime_fn_entry_hook DATA
+    g_runtime_insn_trace DATA
+    g_runtime_native_ram_code_source DATA
+    g_runtime_ram_code_view DATA
+    g_runtime_resume_pc DATA
+    g_runtime_slow_path DATA
+    g_runtime_thumb_alu_imm_override DATA
+    g_runtime_trace_enabled DATA
+    g_runtime_waits DATA

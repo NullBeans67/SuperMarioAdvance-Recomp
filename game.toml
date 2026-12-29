@@ -1,0 +1,506 @@
+[game]
+name = "Super Mario Advance"
+short_name = "super_mario_advance"
+
+[program]
+name = "Super Mario Advance (USA, Europe)"
+id = "AMAE"
+load_address = 0x08000000
+size = 0x00FF0000
+entry_pc = 0x08000000
+static_resume_all = true
+
+[identity]
+sha1 = "b6f2ec2a41008bc5f22e3cf6424b273569b037ed"
+
+[bios]
+path = "bios/gba_bios.bin"
+sha1 = "300c20df6731a33952ded8c436f7f186d25d3492"
+hle = false
+
+[rom]
+path = "roms/super_mario_advance.gba"
+sha1 = "f071d45d8f5cb05b48d7d2b804c6cb6a79ad96fb"
+
+[save]
+path = "saves/super_mario_advance.sav"
+
+[runtime]
+window_title = "SuperMarioAdvance1Recomp"
+
+[video]
+screen = "raw"
+view_width = 320
+resize_view = false
+
+[audio]
+shadow = true
+
+[[extra_func]]
+addr = 0x080B4C24
+mode = "thumb"
+name = "callback_080B4C24"
+note = "Thumb function pointer at ROM offset 0x0F2D90"
+
+[[extra_func]]
+addr = 0x080B4C3C
+mode = "thumb"
+name = "callback_080B4C3C"
+note = "Thumb function pointer at ROM offset 0x0F2D8C"
+
+[[extra_func]]
+addr = 0x080B4C5C
+mode = "thumb"
+name = "callback_080B4C5C"
+note = "Repeated Thumb function pointer in ROM callback table"
+
+[[extra_func]]
+addr = 0x080B4E24
+mode = "thumb"
+name = "callback_080B4E24"
+note = "Thumb function pointer at ROM offset 0x0F2D60"
+
+[[extra_func]]
+addr = 0x080B4E38
+mode = "thumb"
+name = "callback_080B4E38"
+note = "Thumb function pointer at ROM offset 0x0F2D70"
+
+[[extra_func]]
+addr = 0x080001C8
+mode = "arm"
+name = "cabo_irq_080001C8"
+note = "Cabo link: tratador de interrupcoes copiado para 0x03001190 por 0x0803DDxx; literal em 0x0803DF1C"
+
+[[extra_func]]
+addr = 0x0803DC10
+mode = "thumb"
+name = "cabo_0803DC10"
+note = "Cabo link: tabela de interrupcoes em 0x080DA9D0"
+
+[[extra_func]]
+addr = 0x08002750
+mode = "thumb"
+name = "cabo_08002750"
+note = "Cabo link: tabela de interrupcoes em 0x080DA9D4 e 0x080DA9D8"
+
+[[extra_func]]
+addr = 0x0803DCDC
+mode = "thumb"
+name = "cabo_0803DCDC"
+note = "Cabo link: tabela de interrupcoes em 0x080DA9DC em diante"
+
+[[mod_function_hook]]
+addr = 0x0803DC8A
+mode = "thumb"
+note = "Cabo link: beq do jogo cai no meio de um bl posto pelo hack SNES (src/main.cpp, link_vblank_fix)"
+
+[[mod_function_hook]]
+addr = 0x080413E0
+mode = "thumb"
+note = "Tela larga: distancia em que o inimigo fica ativo (src/main.cpp, enemy_awake)"
+
+[[mod_function_hook]]
+addr = 0x0809286C
+mode = "thumb"
+note = "Tela larga: corte da luz da porta na borda real (src/main.cpp, door_light)"
+
+[[mod_function_hook]]
+addr = 0x080A1494
+mode = "thumb"
+note = "Moeda ja coletada: desenha em todo quadro, translucida, em vez de piscar"
+
+[[mod_function_hook]]
+addr = 0x080410E0
+mode = "thumb"
+note = "Tela larga: volta dos inimigos em areas verticais (src/main.cpp, enemy_wrap)"
+
+[[mod_function_hook]]
+addr = 0x08045948
+mode = "thumb"
+note = "Tela larga: voadores nao somem antes da borda (src/main.cpp, keep_flying)"
+
+[[mod_function_hook]]
+addr = 0x080B2B0C
+mode = "thumb"
+note = "Tela larga: passo da camera para o lado (src/main.cpp, follow_side)"
+
+[[mod_function_hook]]
+addr = 0x080B2CA4
+mode = "thumb"
+note = "Tela larga: altura da camera na area horizontal (follow_level)"
+
+[[mod_function_hook]]
+addr = 0x080B3C74
+mode = "thumb"
+note = "Tela larga: camera na area vertical (follow_tower)"
+
+[[mod_function_hook]]
+addr = 0x08047BE0
+mode = "thumb"
+note = "Tela larga: rolagem de 88 pontos da area vertical (follow_instead)"
+
+[[mod_function_hook]]
+addr = 0x0804A5E4
+mode = "thumb"
+note = "Tela larga: camera que sobe com o pulo, area horizontal (follow_instead)"
+
+[[mod_function_hook]]
+addr = 0x08086DD4
+mode = "thumb"
+note = "Tela larga: zona que rola a tela (follow_instead)"
+
+[[mod_function_hook]]
+addr = 0x08086FE0
+mode = "thumb"
+note = "Tela larga: zona que rola para cima (follow_instead)"
+
+[[mod_function_hook]]
+addr = 0x08087290
+mode = "thumb"
+note = "Tela larga: zona que rola para baixo (follow_instead)"
+
+[[mod_function_hook]]
+addr = 0x0804A910
+mode = "thumb"
+note = "Tela larga: botoes L e SELECT, area vertical (follow_instead)"
+
+[[mod_function_hook]]
+addr = 0x0804AB34
+mode = "thumb"
+note = "Tela larga: botao L, area horizontal (follow_instead)"
+
+[[mod_function_hook]]
+addr = 0x08041D08
+mode = "thumb"
+note = "Tela larga: inimigos so na tela do Subspace (spawn_inside)"
+
+[[mod_function_hook]]
+addr = 0x08039828
+mode = "thumb"
+note = "Traducao: FASE COMPLETA! no lugar de COURSE CLEAR ! (src/main.cpp, course_clear)"
+
+[[mod_function_hook]]
+addr = 0x08007658
+mode = "thumb"
+note = "Traducao: APERTE START no titulo do Mario Bros. (src/main.cpp, press_start)"
+
+[[mod_function_hook]]
+addr = 0x08016B8C
+mode = "thumb"
+note = "Traducao: CLASSICO e BATALHA no menu do multijogador (src/main.cpp, menu_multi)"
+
+[[mod_function_hook]]
+addr = 0x0804B270
+mode = "thumb"
+note = "Salas com parede: bloco do mapa nas faixas ao lado da sala (src/main.cpp, map_at)"
+
+[[mod_function_hook]]
+addr = 0x0804B694
+mode = "thumb"
+note = "Salas com parede: as faixas nao mudam (src/main.cpp, map_change)"
+
+[[mod_function_hook]]
+addr = 0x080A8950
+mode = "thumb"
+note = "Salas com parede: parede invisivel na borda da tela (src/main.cpp, side_wall)"
+
+[[mod_function_hook]]
+addr = 0x080ABF40
+mode = "thumb"
+note = "Salas com parede: o personagem nao da a volta (src/main.cpp, player_step)"
+
+[[mod_function_hook]]
+addr = 0x080B1410
+mode = "thumb"
+note = "Camera ja no lugar ao chegar a uma area vertical (src/main.cpp, arrive_tower)"
+
+[[mod_function_hook]]
+addr = 0x080B3070
+mode = "thumb"
+note = "Camera ja no lugar ao chegar a uma area horizontal (src/main.cpp, arrive_level)"
+
+[[mod_function_hook]]
+addr = 0x080AC9C4
+mode = "thumb"
+note = "Salas com parede: volta pela borda da sala (src/main.cpp, place_change)"
+
+# Tela Enhanced: limites que o jogo compara com a tela de 240 x 160 (src/main.cpp, wide_limits)
+[[thumb_alu_immediate_override]]
+addr = 0x0804096A
+note = "tremor do POW: cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0804097C
+note = "tremor do POW: baixo"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080409A8
+note = "tremor do POW: esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080409BA
+note = "tremor do POW: direita"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0807CCFA
+note = "inimigo cospe: esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0807CD0E
+note = "inimigo cospe: direita"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08082FD4
+note = "inimigo cospe: esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08082FE8
+note = "inimigo cospe: direita"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A3E56
+note = "pontos: cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A3E6E
+note = "pontos: cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A3E9E
+note = "pontos: baixo"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A3EB6
+note = "pontos: baixo"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A446A
+note = "pontos: esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A4482
+note = "pontos: esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A44A6
+note = "pontos: direita"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A44BE
+note = "pontos: direita"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0803914C
+note = "chefes: borda esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08039168
+note = "chefes: borda direita"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08039184
+note = "chefes: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0803919C
+note = "chefes: borda de baixo"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080394D6
+note = "chefes: borda esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080394F4
+note = "chefes: borda direita"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08039514
+note = "chefes: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08039530
+note = "chefes: borda de baixo"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08040C16
+note = "nasce a esquerda (inicio da area)"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08040C80
+note = "nasce a direita (inicio da area)"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08040CB4
+note = "nasce a esquerda (inicio da area)"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08040CCA
+note = "nasce a direita (inicio da area)"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08040CF8
+note = "nasce a esquerda (inicio da area)"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08040D0E
+note = "nasce a direita (inicio da area)"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0804100C
+note = "nasce a direita"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0804104A
+note = "nasce a esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08042E12
+note = "some abaixo da tela"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08044E76
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0807B3FE
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0807C4A0
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0808075E
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08080DB8
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08082912
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080835A4
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080838BE
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08087C2E
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0808A35E
+note = "desenho: borda esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0808A37C
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0808A782
+note = "desenho: borda esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0808A7A0
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080902D6
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080911E6
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080918D6
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08092308
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0809555C
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x08095C7A
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0809AF6E
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0809C8E6
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x0809F05E
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A022A
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A1D08
+note = "desenho: borda esquerda"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A1D28
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A5504
+note = "some abaixo da tela"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080A56B6
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080AC59A
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080B193A
+note = "desenho: borda de cima"
+
+[[thumb_alu_immediate_override]]
+addr = 0x080B21F6
+note = "some abaixo da tela"
+
+[[jump_table]]
+addr = 0x0833CF58
+stride = 4
+count = 13
+format = "abs32"
+entries_mode = "auto"
+name = "state_table"
+note = "Game state handlers; loaded by the dispatcher at 0x08001200"
+
+[[jump_table]]
+addr = 0x080B8F88
+stride = 4
+count = 14
+format = "abs32"
+entries_mode = "auto"
+name = "main_table"
+note = "Main handlers; loaded at 0x080016FE"
+
+[[jump_table]]
+addr = 0x080F2D04
+stride = 4
+count = 36
+format = "abs32"
+entries_mode = "auto"
+name = "sound_commands"
+note = "Sound driver command table; loaded at 0x080B4C90"

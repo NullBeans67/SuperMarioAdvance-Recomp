@@ -1,0 +1,7 @@
+0 - - - -
+30 DOWN - - -
+38 - - - -
+60 START - - -
+70 - - - -
+600 START START START START
+610 - - - -
