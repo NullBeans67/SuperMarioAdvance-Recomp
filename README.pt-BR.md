@@ -105,6 +105,7 @@ O que o launcher deixa na pasta `local` é derivado da sua ROM e da sua BIOS. N�
 
 ## Créditos
 
+- **[NullBeans67](https://github.com/NullBeans67)**, que criou este port: ideia, direção, escolhas de design e testes
 - **gbarecomp**, o recompilador e motor, de Matthew Stanley e colaboradores
 - Todos os citados em [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 

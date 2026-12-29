@@ -105,6 +105,7 @@ What the launcher leaves in the `local` folder is derived from your ROM and BIOS
 
 ## Credits
 
+- **[NullBeans67](https://github.com/NullBeans67)**, creator of this port: idea, direction, design choices and testing
 - **gbarecomp**, the recompiler and runtime, by Matthew Stanley and contributors
 - Everyone listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
