@@ -270,6 +270,29 @@ bool door_id(GbaBus* bus, int id) {
     return false;
 }
 
+// Area vertical: o bloco da ponta e o fim de um morro (60/62, ou o topo dele) ou de uma nuvem?
+bool finished_edge(GbaBus* bus, int side, int my, int id) {
+    static const int kEnd[2][2] = {{0x60, 0x101}, {0x62, 0x103}};
+    static const int kTop[2][4] = {{0x125, 0x11D, 0x123, 0x11B}, {0x11C, 0x121, 0x124, 0x126}};
+    if (id == kEnd[side][0] || id == kEnd[side][1]) return true;
+    for (int top : kTop[side])
+        if (id == top) return level_id(bus, side == 0 ? 0 : 15, my + 1) == kEnd[side][0];
+    return false;
+}
+
+// O vazio desta linha: a cachoeira (5) ou o ar (34), pela outra ponta ou pelo que ha mais.
+int open_block(GbaBus* bus, int side, int my) {
+    const int across = level_id(bus, side == 0 ? 15 : 0, my);
+    if (across == 5 || across == 34) return across;
+    int water = 0, air = 0;
+    for (int x = 0; x < 16; ++x) {
+        const int id = level_id(bus, x, my);
+        water += id == 5;
+        air += id == 34;
+    }
+    return water > air ? 5 : 34;
+}
+
 // Fora do mapa: escolhe o bloco que mais aparece ao lado deste no resto da
 // fase, dando preferencia aos lugares com os mesmos blocos acima e abaixo.
 // Assim a rocha continua como rocha e a quina de um morro termina em ceu.
@@ -293,6 +316,14 @@ int neighbour_id(GbaBus* bus, int side, int depth, int my) {
         const int above = neighbour_id(bus, side, depth, my - 1);
         memo[side][depth][my] = {map_version, above};
         return above;
+    }
+    // Morro ou nuvem que termina bem na ponta da sala (ja tem a borda desenhada): do lado
+    // de fora ha agua ou ar. Escolhido pelos vizinhos, o topo se repetia sozinho na margem, e a
+    // cachoeira aparecia dentro do morro (3-1).
+    if (vertical && depth == 0 && finished_edge(bus, side, my, self)) {
+        const int outside = open_block(bus, side, my);
+        memo[side][depth][my] = {map_version, outside};
+        return outside;
     }
     if (self >= 0 && flat_id(bus, self)) {
         memo[side][depth][my] = {map_version, self};
@@ -892,6 +923,16 @@ void set_draw_limit(GbaBus* bus, bool wide) {
     for (uint32_t at : kAt) rom[at] = wide ? 0x7F : 0x2F;
 }
 
+// Chefe de fogo da 4-3 (tipo 2A). No cartucho a area de contato dele (caixa 15) comeca 8 pontos
+// a esquerda do desenho e acaba no meio dele: machucava pelo lado vazio, e a metade direita da
+// chama nao encostava. Na Enhanced vale a caixa 22, do mesmo tamanho e centrada nos 32 pontos.
+void set_boss_box(GbaBus* bus, bool wide) {
+    constexpr uint32_t kBox = 0x362771 + 0x2A;      // caixa de cada tipo de inimigo
+    if (kBox >= bus->rom_size()) return;
+    auto* rom = const_cast<uint8_t*>(bus->rom_ptr());
+    if (rom[kBox] == (wide ? 15 : 22)) rom[kBox] = wide ? 22 : 15;
+}
+
 struct Actor { uint8_t* game; uint8_t* player; int state; };
 
 bool find_actor(GbaBus* bus, Actor* out) {
@@ -1120,6 +1161,30 @@ int enemy_wrap(uint32_t, int, ArmCpuState* cpu) {
         put16(a.player + 2, s16_at(a.player + 2) + move);
         put16(a.player + 0x18, s16_at(a.player + 0x18) + move);
     }
+    return leave(cpu);
+}
+
+// 080AE308: contato entre o personagem e um inimigo. Em area vertical o jogo mede a distancia
+// so nos 256 pontos da sala dele. Na sala de 320, um inimigo a 256 pontos, do outro lado da
+// tela, contava como encostado: morria-se por algo que nao estava ali. Tambem nao ha contato
+// quando um dos dois esta inteiro no trecho escondido, entre uma borda e a outra.
+int enemy_touch(uint32_t, int, ArmCpuState* cpu) {
+    auto* bus = active_bus();
+    Actor a;
+    if (!walled_room(bus) || !find_actor(bus, &a) || a.game[0] != 0) return 0;
+    const uint32_t at = cpu->R[0];
+    if (at < 0x03000000u || at >= 0x03007F00u) return 0;
+    uint8_t* enemy = bus->iwram_ptr() + (at & 0x7FFF);
+    const int x = s16_at(a.player + 0x18), ex = s16_at(enemy + 0x30);
+    const auto hidden = [](int left, int width) {
+        return left + width <= -kRoomSide || left >= 256 + kRoomSide;
+    };
+    const bool apart = std::abs(ex - x) > 128;
+    if (!apart && (a.player[0x90] || (!hidden(x, 16) && !hidden(ex, 16)))) return 0;
+    // O que o jogo faz quando nada encosta.
+    std::memset(enemy + 0x50, 0, 4);
+    enemy[0x43] &= 0x0F;
+    enemy[0x68] = 0;
     return leave(cpu);
 }
 
@@ -1785,6 +1850,7 @@ void view_frame(const gbarecomp::ExtendedViewFrameInfo* frame) {
         side_used[side] = false;
     }
     set_draw_limit(bus, enhanced);
+    set_boss_box(bus, enhanced);
     fix_corners(bus, frame->io, enhanced, frame->state_epoch);
     gba_mod_set_function_hook_enabled("sma.traducao", 1);
     // Aqui e nao em install_view, que so roda quando o jogo abre em Enhanced.
@@ -1878,6 +1944,7 @@ void install_view(uint32_t, uint32_t) {
     gba_mod_register_function_entry_plugin("sma.tela-larga", 0x080413E0u, 1, &enemy_awake);
     gba_mod_register_function_entry_plugin("sma.tela-larga", 0x0809286Cu, 1, &door_light);
     gba_mod_register_function_entry_plugin("sma.tela-larga", 0x080410E0u, 1, &enemy_wrap);
+    gba_mod_register_function_entry_plugin("sma.tela-larga", 0x080AE308u, 1, &enemy_touch);
     gba_mod_register_function_entry_plugin("sma.tela-larga", 0x08045948u, 1, &keep_flying);
     gba_mod_register_function_entry_plugin("sma.tela-larga", 0x080B1410u, 1, &arrive_tower);
     gba_mod_register_function_entry_plugin("sma.tela-larga", 0x080B3070u, 1, &arrive_level);

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(SuperMarioAdvance1Recomp VERSION 1.7.0 LANGUAGES C CXX)
+project(SuperMarioAdvance1Recomp VERSION 1.7.1 LANGUAGES C CXX)
 
 # O motor e o launcher ficam dentro do repositorio (engine, recomp-ui) ou em pastas vizinhas.
 set(_engine "${CMAKE_CURRENT_SOURCE_DIR}/engine")

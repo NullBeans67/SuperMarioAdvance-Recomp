@@ -221,6 +221,11 @@ mode = "thumb"
 note = "Camera ja no lugar ao chegar a uma area horizontal (src/main.cpp, arrive_level)"
 
 [[mod_function_hook]]
+addr = 0x080AE308
+mode = "thumb"
+note = "Contato com inimigos na sala de 320 (src/main.cpp, enemy_touch)"
+
+[[mod_function_hook]]
 addr = 0x080AC9C4
 mode = "thumb"
 note = "Salas com parede: volta pela borda da sala (src/main.cpp, place_change)"
